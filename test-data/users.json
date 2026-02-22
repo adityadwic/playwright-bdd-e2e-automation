@@ -1,0 +1,73 @@
+{
+    "users": [
+        {
+            "name": "Standard User",
+            "email": "standard_user",
+            "password": "secret_sauce",
+            "title": "Mr",
+            "birthDay": "15",
+            "birthMonth": "6",
+            "birthYear": "1990",
+            "firstName": "Test",
+            "lastName": "User",
+            "company": "SauceLabs Inc",
+            "address1": "123 Test Street",
+            "address2": "Suite 100",
+            "country": "United States",
+            "state": "California",
+            "city": "San Francisco",
+            "zipcode": "94102",
+            "mobileNumber": "1234567890"
+        },
+        {
+            "name": "Problem User",
+            "email": "problem_user",
+            "password": "secret_sauce",
+            "title": "Mr",
+            "birthDay": "20",
+            "birthMonth": "3",
+            "birthYear": "1985",
+            "firstName": "Problem",
+            "lastName": "User",
+            "company": "Test Corp",
+            "address1": "456 Oak Avenue",
+            "address2": "Floor 2",
+            "country": "United States",
+            "state": "New York",
+            "city": "New York City",
+            "zipcode": "10001",
+            "mobileNumber": "9876543210"
+        },
+        {
+            "name": "Performance User",
+            "email": "performance_glitch_user",
+            "password": "secret_sauce",
+            "title": "Mrs",
+            "birthDay": "5",
+            "birthMonth": "11",
+            "birthYear": "1992",
+            "firstName": "Performance",
+            "lastName": "User",
+            "company": "Slow Solutions",
+            "address1": "789 Pine Road",
+            "address2": "",
+            "country": "United States",
+            "state": "Texas",
+            "city": "Austin",
+            "zipcode": "73301",
+            "mobileNumber": "5551234567"
+        }
+    ],
+    "invalidUsers": [
+        {
+            "name": "Locked User",
+            "email": "locked_out_user",
+            "password": "secret_sauce"
+        },
+        {
+            "name": "Invalid User",
+            "email": "invalid_user",
+            "password": "wrong_password"
+        }
+    ]
+}

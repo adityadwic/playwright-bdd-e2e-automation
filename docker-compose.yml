@@ -1,0 +1,103 @@
+services:
+  # Main test runner
+  e2e-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bdd-e2e-tests
+    environment:
+      - CI=true
+      - HEADLESS=true
+      - TEST_ENV=ci
+      - BROWSER=chromium
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+      - ./videos:/app/videos
+      - ./allure-results:/app/allure-results
+    command: npm run test:smoke
+    networks:
+      - test-network
+
+  # Smoke tests
+  smoke-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bdd-smoke-tests
+    environment:
+      - CI=true
+      - HEADLESS=true
+      - TEST_ENV=ci
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+      - ./allure-results:/app/allure-results
+    command: npm run test:smoke
+    networks:
+      - test-network
+
+  # Regression tests
+  regression-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bdd-regression-tests
+    environment:
+      - CI=true
+      - HEADLESS=true
+      - TEST_ENV=ci
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+      - ./allure-results:/app/allure-results
+    command: npm run test:regression
+    networks:
+      - test-network
+
+  # Cross-browser: Firefox
+  firefox-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bdd-firefox-tests
+    environment:
+      - CI=true
+      - HEADLESS=true
+      - TEST_ENV=ci
+      - BROWSER=firefox
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+      - ./allure-results:/app/allure-results
+    command: npm run test:smoke
+    networks:
+      - test-network
+
+  # Cross-browser: WebKit
+  webkit-tests:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: bdd-webkit-tests
+    environment:
+      - CI=true
+      - HEADLESS=true
+      - TEST_ENV=ci
+      - BROWSER=webkit
+      - LOG_LEVEL=INFO
+    volumes:
+      - ./reports:/app/reports
+      - ./screenshots:/app/screenshots
+      - ./allure-results:/app/allure-results
+    command: npm run test:smoke
+    networks:
+      - test-network
+
+networks:
+  test-network:
+    driver: bridge

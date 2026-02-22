@@ -1,0 +1,68 @@
+{
+  "name": "bdd-enterprise-test-framework",
+  "version": "1.1.0",
+  "description": "Enterprise BDD Automation Framework with Cucumber + Playwright demonstrating senior-level test architecture",
+  "author": "Aditya Dwi Cahyono",
+  "private": true,
+  "keywords": [
+    "cucumber",
+    "playwright",
+    "bdd",
+    "automation",
+    "testing",
+    "e2e",
+    "gherkin",
+    "typescript"
+  ],
+  "scripts": {
+    "test": "cucumber-js --config cucumber.js",
+    "posttest": "ts-node scripts/generate-cucumber-report.ts",
+    "test:smoke": "cucumber-js --config cucumber.js --tags @smoke",
+    "test:regression": "cucumber-js --config cucumber.js --tags @regression",
+    "test:critical": "cucumber-js --config cucumber.js --tags @critical",
+    "test:login": "cucumber-js --config cucumber.js --tags @login",
+    "test:parallel": "cucumber-js --config cucumber.js --parallel 4",
+    "test:dry-run": "cucumber-js --config cucumber.js --dry-run",
+    "test:chrome": "BROWSER=chromium npm test",
+    "test:firefox": "BROWSER=firefox npm test",
+    "test:safari": "BROWSER=webkit npm test",
+    "test:all-browsers": "npm run test:chrome && npm run test:firefox && npm run test:safari",
+    "docker:build": "docker build -t bdd-test-framework .",
+    "docker:test": "docker run --rm -v $(pwd)/reports:/app/reports -v $(pwd)/screenshots:/app/screenshots bdd-test-framework",
+    "docker:smoke": "docker run --rm -v $(pwd)/reports:/app/reports bdd-test-framework npm run test:smoke",
+    "docker:shell": "docker run -it --rm bdd-test-framework /bin/bash",
+    "report:allure": "allure generate allure-results --clean -o allure-report && allure open allure-report",
+    "report:allure:generate": "allure generate allure-results --clean -o allure-report",
+    "report:html": "ts-node scripts/generate-cucumber-report.ts",
+    "lint": "eslint 'src/**/*.ts' 'features/**/*.ts'",
+    "lint:fix": "eslint 'src/**/*.ts' 'features/**/*.ts' --fix",
+    "format": "prettier --write 'src/**/*.ts' 'features/**/*.ts'",
+    "clean": "rimraf allure-results allure-report reports screenshots videos test-results playwright-report",
+    "clean:reports": "bash scripts/clean-reports.sh",
+    "prebuild": "rimraf dist",
+    "build": "tsc"
+  },
+  "dependencies": {
+    "@cucumber/cucumber": "^10.3.1",
+    "@playwright/test": "^1.40.1",
+    "dotenv": "^16.3.1",
+    "playwright": "^1.40.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.5",
+    "@typescript-eslint/eslint-plugin": "^6.15.0",
+    "@typescript-eslint/parser": "^6.15.0",
+    "allure-cucumberjs": "^2.9.2",
+    "cucumber-html-reporter": "^7.1.1",
+    "eslint": "^8.56.0",
+    "eslint-config-prettier": "^9.1.0",
+    "multiple-cucumber-html-reporter": "^3.10.0",
+    "prettier": "^3.1.1",
+    "rimraf": "^5.0.5",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
