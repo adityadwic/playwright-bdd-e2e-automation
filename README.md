@@ -210,6 +210,8 @@ npm run clean:reports        # Remove report files only
 ## 📊 Custom Reporting Dashboard
 
 The framework features a **custom-built premium HTML report generator** that compiles `cucumber-report.json` into a modern **glassmorphism-styled dashboard**.
+<img width="1439" height="776" alt="image" src="https://github.com/user-attachments/assets/0bfafe6f-b4d8-40f0-969d-a1f586e62894" />
+
 
 ### Report Highlights
 
@@ -218,6 +220,7 @@ The framework features a **custom-built premium HTML report generator** that com
 - 🕐 **Step-by-step logs** with precise duration timestamps
 - 🖥️ **Metadata tracking** — Browser, Node.js version, execution time
 - 📸 **Embedded failure screenshots** directly in the report
+<img width="1439" height="775" alt="image" src="https://github.com/user-attachments/assets/1f7a1838-686f-4a4a-ba81-e43397d3bb10" />
 
 ### Generate Reports
 
