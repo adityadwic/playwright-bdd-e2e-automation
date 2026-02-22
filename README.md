@@ -1,154 +1,359 @@
 <div align="center">
 
 # 🧪 Enterprise BDD Test Automation Framework
-**Playwright + Cucumber.js + TypeScript**
+
+### Playwright · Cucumber.js · TypeScript
+
+<br/>
 
 ![Playwright](https://img.shields.io/badge/Playwright-2EAD33?style=for-the-badge&logo=playwright&logoColor=white)
 ![Cucumber](https://img.shields.io/badge/Cucumber-23D96C?style=for-the-badge&logo=cucumber&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
 ![Node.js](https://img.shields.io/badge/Node.js-43853D?style=for-the-badge&logo=node.js&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white)
+![GitHub Actions](https://img.shields.io/badge/GitHub_Actions-2088FF?style=for-the-badge&logo=github-actions&logoColor=white)
 
-An enterprise-grade End-to-End (E2E) testing framework designed to demonstrate senior-level test architecture, clean coding practices, and modern reporting. Target application: **[SauceDemo (Swag Labs)](https://www.saucedemo.com/)**.
+<br/>
 
-[Features](#-key-features) • [Architecture](#-architecture-and-design-patterns) • [Getting Started](#-getting-started) • [Reporting](#-custom-reporting-dashboard) • [CI/CD](#-cicd-integration)
+A production-ready, enterprise-grade E2E test automation framework showcasing **senior-level test architecture**, clean design patterns, containerized execution, and modern glassmorphism reporting.
+
+<br/>
+
+[Features](#-key-features) · [Architecture](#-architecture--design-patterns) · [Quick Start](#-quick-start) · [Test Execution](#-test-execution) · [Reporting](#-custom-reporting-dashboard) · [Docker](#-docker-support) · [CI/CD](#-cicd--github-actions)
 
 </div>
 
----
-
-## � Repository Name Ideas
-
-If you are uploading this to your GitHub portfolio, here are some professional repository name ideas:
-- `playwright-cucumber-enterprise-framework`
-- `saucedemo-e2e-bdd-automation`
-- `playwright-bdd-test-architecture`
-- `advanced-playwright-cucumber-suite`
-- `swaglabs-automation-framework`
+<br/>
 
 ---
 
 ## ✨ Key Features
 
-This framework is built to scale and handle complex enterprise testing scenarios. It includes:
+| Category | Feature | Details |
+|:--------:|---------|---------|
+| 🥒 | **BDD with Cucumber** | Human-readable Gherkin feature files (`Given / When / Then`) bridging business requirements and test automation |
+| 🎭 | **Playwright Engine** | Lightning-fast execution with auto-waiting, built-in assertions, trace viewer, and multi-browser support |
+| 🏗️ | **Page Object Model** | Strict POM architecture with an abstract `BasePage` providing 15+ reusable interaction methods |
+| 📊 | **Glassmorphism Reports** | Custom-built premium HTML dashboard with animated SVG charts, step-level logs, and metadata tracking |
+| 🔀 | **Cross-Browser Testing** | Matrix strategy across **Chromium**, **Firefox**, and **WebKit** — locally and in CI |
+| 🐳 | **Docker Support** | Full containerization with `Dockerfile` + `docker-compose.yml` for isolated, reproducible test runs |
+| ⚙️ | **Multi-Environment** | Seamless switching between `development`, `staging`, `production`, and `ci` environments via `.env` |
+| 🔁 | **Smart Retry Logic** | Built-in Cucumber retry mechanism with configurable retry counts and `@flaky` / `@retry` tag filters |
+| 📸 | **Auto Screenshots** | Automatic failure screenshots captured at both step-level and scenario-level for debugging |
+| 🎥 | **Video Recording** | Optional Playwright video capture per test for visual debugging (`RECORD_VIDEO=true`) |
+| 📦 | **Data-Driven Tests** | External JSON test data (`users.json`) + Scenario Outlines for parameterized testing |
+| ✅ | **Strict Type Safety** | Full TypeScript coverage with ESLint + Prettier enforcing consistent code quality |
+| 🏷️ | **Tag-Based Suites** | Organized test suites via Cucumber tags: `@smoke`, `@regression`, `@critical`, `@login`, etc. |
+| 🚀 | **GitHub Actions CI** | Cross-browser test matrix, Docker validation, artifact uploads, and summary reporting out of the box |
 
-| Feature | Description |
-|---------|-------------|
-| 🥒 **BDD with Cucumber** | Highly readable Gherkin feature files (`Given`, `When`, `Then`) that bridge the gap between business and technical teams. |
-| 🎭 **Playwright Integration** | Fast, reliable execution with auto-waiting, parallelization, and modern browser support. |
-| 🏗️ **Page Object Model (POM)** | Strict separation of DOM locators, interactions, and test logic for high maintainability. |
-| � **Data-Driven Testing** | Uses `Scenario Outlines` and external JSON test data payloads (`users.json`) to validate multiple scenarios efficiently. |
-| � **Environment Management** | Secure management of base URLs, environments (`dev`, `staging`), and credentials using `.env` files. |
-| � **Modern Glassmorphism Reports** | Automated, deeply customized, and beautifully animated HTML execution dashboards generated at the end of each run. |
-| ✨ **Strict Type Safety** | Fully written in TypeScript with ESLint and Prettier for robust code quality. |
+---
 
-## 🏗️ Architecture and Design Patterns
+## 🏗️ Architecture & Design Patterns
 
-The codebase strictly adheres to the **Page Object Model (POM)** and **Dependency Injection** via Cucumber's Custom World.
+The framework strictly follows **Page Object Model (POM)** and **Dependency Injection** via Cucumber's Custom World pattern.
 
-```text
-bdd-enterprise-test-framework/
-├── 📁 features/               # Gherkin .feature files (Business Layer)
-│   ├── login.feature
-│   ├── cart.feature
-│   ├── checkout.feature
-│   └── 📁 step-definitions/   # Step mapping to Page Objects (Glue Code)
+```
+playwright-bdd-e2e-automation/
+│
+├── 📁 features/                    # Gherkin feature files (Business Layer)
+│   ├── login.feature               #   → Authentication scenarios (7 scenarios)
+│   ├── cart.feature                 #   → Shopping cart management (5 scenarios)
+│   ├── products.feature            #   → Product browsing & search (6 scenarios)
+│   ├── register.feature            #   → Checkout process flow (4 scenarios)
+│   └── 📁 step-definitions/        #   → Step implementations (Glue Code)
+│       ├── common.steps.ts         #       Shared steps (navigation, login)
+│       ├── login.steps.ts          #       Login-specific steps
+│       ├── cart.steps.ts           #       Cart operation steps
+│       ├── products.steps.ts       #       Product interaction steps
+│       └── register.steps.ts       #       Checkout flow steps
+│
 ├── 📁 src/
-│   ├── 📁 pages/              # Page Object Model (POM)
-│   │   ├── BasePage.ts        # Abstract common interactions
-│   │   └── LoginPage.ts       # Specific page components
-│   ├── 📁 support/            # Cucumber configuration
-│   │   ├── hooks.ts           # Setup and Teardown logic
-│   │   └── world.ts           # Custom World state management
-│   └── 📁 utils/              # General utilities (Logger, etc.)
-├── 📁 test-data/              # External JSON datasets
-├── 📁 scripts/                # Custom HTML Report generator
-└── cucumber.js                # Cucumber runtime configuration
+│   ├── 📁 pages/                   # Page Object Model (POM)
+│   │   ├── BasePage.ts             #   → Abstract base with 15+ common methods
+│   │   ├── HomePage.ts             #   → Home page interactions
+│   │   ├── LoginPage.ts            #   → Login form & validation
+│   │   ├── SignupPage.ts           #   → User registration
+│   │   ├── AccountPage.ts          #   → Account management
+│   │   ├── ProductsPage.ts         #   → Product listing & filtering
+│   │   ├── ProductDetailPage.ts    #   → Product detail view
+│   │   ├── CartPage.ts             #   → Cart operations
+│   │   └── index.ts                #   → Barrel export
+│   │
+│   ├── 📁 support/                 # Cucumber Infrastructure
+│   │   ├── world.ts                #   → Custom World with DI & page objects
+│   │   └── hooks.ts                #   → Before/After lifecycle hooks
+│   │
+│   ├── 📁 config/                  # Environment Configuration
+│   │   ├── environments.ts         #   → Multi-env configs (dev/staging/prod/ci)
+│   │   ├── types.ts                #   → TypeScript interfaces
+│   │   └── retry.ts                #   → Retry configuration
+│   │
+│   └── 📁 utils/                   # Utilities
+│       ├── logger.ts               #   → Structured logger with colored output
+│       ├── api-helper.ts           #   → REST API helper for hybrid testing
+│       ├── test-data-loader.ts     #   → JSON test data loader
+│       └── index.ts                #   → Barrel export
+│
+├── 📁 test-data/                   # External Test Data
+│   └── users.json                  #   → Test user profiles & credentials
+│
+├── 📁 scripts/                     # Automation Scripts
+│   ├── generate-cucumber-report.ts #   → Custom HTML report generator
+│   └── clean-reports.sh            #   → Report cleanup utility
+│
+├── 📁 .github/workflows/          # CI/CD Pipeline
+│   └── e2e-tests.yml              #   → Cross-browser GitHub Actions workflow
+│
+├── Dockerfile                      # Container image definition
+├── docker-compose.yml              # Multi-service container orchestration
+├── cucumber.js                     # Cucumber runtime profiles
+├── playwright.config.ts            # Playwright configuration
+├── tsconfig.json                   # TypeScript compiler options
+├── .eslintrc.json                  # ESLint rules
+├── .prettierrc                     # Prettier formatting
+└── .env.example                    # Environment variable template
 ```
 
-## 🚀 Getting Started
+---
+
+## 🚀 Quick Start
 
 ### Prerequisites
-- Node.js (v18 or higher)
-- npm or yarn
+
+| Tool | Version |
+|------|---------|
+| Node.js | `>= 18.0.0` |
+| npm | `>= 9.0.0` |
+| Docker *(optional)* | `>= 20.0` |
 
 ### Installation
 
-1. **Clone the repository**
-   ```bash
-   git clone https://github.com/yourusername/repo-name.git
-   cd repo-name
-   ```
+```bash
+# 1. Clone the repository
+git clone https://github.com/adityadwic/playwright-bdd-e2e-automation.git
+cd playwright-bdd-e2e-automation
 
-2. **Install dependencies**
-   ```bash
-   npm install
-   ```
+# 2. Install dependencies
+npm install
 
-3. **Install Playwright browsers**
-   ```bash
-   npx playwright install
-   ```
+# 3. Install Playwright browsers
+npx playwright install
 
-4. **Environment Setup**
-   ```bash
-   cp .env.example .env
-   ```
-   *(Ensure valid SauceDemo credentials and configurations are correctly set in the `.env` file)*
+# 4. Setup environment variables
+cp .env.example .env
+```
+
+### Environment Configuration
+
+The `.env` file supports the following variables:
+
+| Variable | Default | Options |
+|----------|---------|---------|
+| `TEST_ENV` | `development` | `development`, `staging`, `production`, `ci` |
+| `BASE_URL` | `https://www.saucedemo.com` | Any valid URL |
+| `BROWSER` | `chromium` | `chromium`, `firefox`, `webkit` |
+| `HEADLESS` | `true` | `true`, `false` |
+| `SLOW_MO` | `0` | Milliseconds (for debugging) |
+| `RECORD_VIDEO` | `false` | `true`, `false` |
+| `PARALLEL_WORKERS` | `4` | Any positive integer |
+| `LOG_LEVEL` | `INFO` | `DEBUG`, `INFO`, `WARN`, `ERROR`, `SILENT` |
 
 ---
 
 ## 🏃‍♂️ Test Execution
 
-The framework comes with a highly flexible set of execution scripts. Custom test tags are used to organize suites.
+### Core Commands
 
 ```bash
-# Run the complete test suite
+# Run the full test suite (auto-generates HTML report)
 npm test
 
-# Run specific functional suites via Tags
-npm run test:smoke        # Fast sanity checks
-npm run test:regression   # Full regression suite
-npm run test:login        # Specific login module
+# Run by test suite tags
+npm run test:smoke           # @smoke — fast sanity checks
+npm run test:regression      # @regression — full regression
+npm run test:critical        # @critical — high-priority flows
+npm run test:login           # @login — authentication module
 
-# Run in parallel across multiple workers
+# Parallel execution (4 workers)
 npm run test:parallel
 
-# Cross Browser Testing
-npm run test:chrome
-npm run test:firefox
+# Dry run (validate step definitions without execution)
+npm run test:dry-run
+```
+
+### Cross-Browser Testing
+
+```bash
+npm run test:chrome          # Chromium
+npm run test:firefox         # Firefox
+npm run test:safari          # WebKit (Safari)
+npm run test:all-browsers    # Sequential run across all 3 browsers
+```
+
+### Code Quality
+
+```bash
+npm run lint                 # Run ESLint checks
+npm run lint:fix             # Auto-fix ESLint issues
+npm run format               # Format code with Prettier
+```
+
+### Cleanup
+
+```bash
+npm run clean                # Remove all generated artifacts
+npm run clean:reports        # Remove report files only
 ```
 
 ---
 
 ## 📊 Custom Reporting Dashboard
 
-This framework features a custom-built, premium HTML report generator. Instead of basic generic output, it compiles the `cucumber-report.json` into a modern **Glassmorphism-styled Dashboard**.
+The framework features a **custom-built premium HTML report generator** that compiles `cucumber-report.json` into a modern **glassmorphism-styled dashboard**.
 
-**Features:**
-- Animated SVG pass rate ring charts.
-- Feature and Scenario-level granular execution breakdowns.
-- Step-by-step logs with duration timestamps.
-- Metadata tracking (Browser, Node version, Execution duration).
+### Report Highlights
 
-**It is automatically generated after every `npm test` run via NPM hooks.** 
-To manually generate and view the report:
+- 🎯 **Animated SVG ring charts** for pass/fail rate visualization
+- 📋 **Feature & scenario-level** granular execution breakdown
+- 🕐 **Step-by-step logs** with precise duration timestamps
+- 🖥️ **Metadata tracking** — Browser, Node.js version, execution time
+- 📸 **Embedded failure screenshots** directly in the report
+
+### Generate Reports
+
 ```bash
+# Auto-generated after every `npm test` run via posttest hook
+
+# Manual generation
 npm run report:html
+
+# Open the report
 open reports/cucumber-report.html
+
+# Allure report (alternative)
+npm run report:allure
 ```
 
 ---
 
-## � CI/CD Integration
+## 🐳 Docker Support
 
-The repository is structured to seamlessly integrate with **GitHub Actions** or **GitLab CI**. The use of headless execution flags (`HEADLESS=true`) and exit codes ensures that failures properly fail the pipeline build, while test artifacts (reports and screenshots) can be uploaded as workflow artifacts.
+Run tests in isolated, reproducible containers — no local browser installation needed.
+
+### Quick Docker Commands
+
+```bash
+# Build the image
+npm run docker:build
+
+# Run smoke tests in container
+npm run docker:test
+
+# Run specific suite
+npm run docker:smoke
+
+# Interactive shell for debugging
+npm run docker:shell
+```
+
+### Docker Compose Services
+
+The `docker-compose.yml` provides pre-configured services:
+
+| Service | Description | Browser |
+|---------|-------------|---------|
+| `e2e-tests` | Main test runner | Chromium |
+| `smoke-tests` | Smoke test suite | Chromium |
+| `regression-tests` | Full regression suite | Chromium |
+| `firefox-tests` | Cross-browser testing | Firefox |
+| `webkit-tests` | Cross-browser testing | WebKit |
+
+```bash
+# Run a specific service
+docker compose up smoke-tests
+
+# Run cross-browser suite
+docker compose up firefox-tests webkit-tests
+
+# Run all services
+docker compose up
+```
+
+---
+
+## ⚙️ CI/CD — GitHub Actions
+
+The repository includes a fully configured **GitHub Actions** workflow (`.github/workflows/e2e-tests.yml`) that runs automatically on:
+
+- ✅ Push to `main` or `develop`
+- ✅ Pull requests targeting `main`
+- ✅ Manual dispatch with environment selection
+
+### Pipeline Jobs
+
+```
+┌─────────┐     ┌──────────────────────────────┐     ┌─────────┐
+│  Lint   │────▶│  Cross-Browser Test Matrix   │────▶│ Summary │
+│ Check   │     │  ├── Chromium                │     │ Report  │
+└─────────┘     │  ├── Firefox                 │     └─────────┘
+      │         │  └── WebKit                  │
+      │         └──────────────────────────────┘
+      │
+      └────────▶┌──────────────────────────────┐
+                │  Docker Build & Dry-Run      │────▶ (merged)
+                └──────────────────────────────┘
+```
+
+### Uploaded Artifacts
+- 📸 `screenshots-{browser}` — failure screenshots per browser
+- 📄 `reports-{browser}` — HTML + JSON reports per browser
+
+---
+
+## 🧪 Test Coverage
+
+| Feature File | Module | Scenarios | Tags |
+|:-------------|:-------|:---------:|:-----|
+| `login.feature` | Authentication | 7 | `@login` `@smoke` `@regression` |
+| `cart.feature` | Shopping Cart | 5 | `@cart` `@regression` |
+| `products.feature` | Product Catalog | 6 | `@products` `@smoke` `@regression` |
+| `register.feature` | Checkout Flow | 4 | `@checkout` `@critical` `@smoke` |
+| | **Total** | **22** | |
+
+### Scenario Types
+
+- ✅ **Positive flows** — Happy path validations
+- ❌ **Negative flows** — Invalid input & error handling
+- 🔄 **Data-driven** — Scenario Outlines with parameterized Examples
+- 🔍 **Edge cases** — Empty fields, empty cart, cancel actions
+
+---
+
+## 🛠️ Tech Stack
+
+| Layer | Technology | Purpose |
+|:-----:|:-----------|:--------|
+| 🌐 | **Playwright** | Browser automation engine with auto-wait & assertions |
+| 🥒 | **Cucumber.js** | BDD framework with Gherkin syntax |
+| 📘 | **TypeScript** | Type-safe test code with strict mode |
+| 📦 | **Node.js** | Runtime environment (v18+) |
+| 🐳 | **Docker** | Containerized test execution |
+| 🔄 | **GitHub Actions** | CI/CD pipeline with matrix strategy |
+| 📊 | **Custom Reporter** | Glassmorphism HTML dashboard generator |
+| 📊 | **Allure** | Alternative rich reporting |
+| 🔍 | **ESLint + Prettier** | Code quality & formatting |
 
 ---
 
 ## 👨‍💻 Author
 
-**Aditya Dwi Cahyono**  
-*Senior QA Engineer / SDET*  
-[LinkedIn Profile] | [GitHub Profile](https://github.com/yourusername)
+<div align="center">
 
-> Built to demonstrate advanced capabilities in modern end-to-end testing, framework architecture, and UX-focused automated reporting.
+**Aditya Dwi Cahyono**
+*Senior QA Engineer / SDET*
+
+[![GitHub](https://img.shields.io/badge/GitHub-adityadwic-181717?style=for-the-badge&logo=github)](https://github.com/adityadwic)
+
+> *Built to demonstrate advanced capabilities in modern end-to-end testing, framework architecture, containerized execution, and UX-focused automated reporting.*
+
+</div>
